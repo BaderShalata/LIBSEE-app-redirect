@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get LIBSEE</title>
+  <meta name="description" content="Get the LIBSEE app — local clothes shops at your fingertips." />
+  <meta name="theme-color" content="#21393B" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #FAF9F6;
+      color: #1A1A1A;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #21393B;
+      letter-spacing: 0.5px;
+    }
+    p {
+      margin: 0 0 24px;
+      color: #6B7280;
+      font-size: 15px;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #21393B;
+      color: #E2DBC2;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    a.btn.secondary {
+      background: #F3F2EE;
+      color: #21393B;
+    }
+    .spinner {
+      margin-bottom: 16px;
+      width: 28px;
+      height: 28px;
+      border: 3px solid #E2DBC2;
+      border-top-color: #21393B;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    (function () {
+      var IOS_URL = "https://apps.apple.com/sg/app/libsee/id6761719879";
+      var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.libsee.app";
+      var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        window.location.replace(IOS_URL);
+      } else if (/android/i.test(ua)) {
+        window.location.replace(ANDROID_URL);
+      }
+      // Desktop / unknown: leave the fallback page visible.
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>LIBSEE</h1>
+    <p>Redirecting you to the right store…</p>
+    <div class="buttons">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.libsee.app">Get it on Google Play</a>
+      <a class="btn secondary" href="https://apps.apple.com/sg/app/libsee/id6761719879">Download on the App Store</a>
+    </div>
+  </div>
+</body>
+</html>
